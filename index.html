@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="th" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Director Interview Prep Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0B0F19;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="text-slate-200 min-h-full flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    <i class="fas fa-briefcase text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-white tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent" data-i18n="app-title">Sales Director Prep Suite</h1>
+                    <p class="text-xs text-slate-400 font-medium" data-i18n="app-subtitle">Executive Level Core Competency</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex items-center space-x-3 text-xs font-semibold bg-slate-950 px-3 py-1.5 rounded-lg border border-slate-800">
+                    <span class="text-slate-400"><span data-i18n="total-q">Total Questions</span>: <span class="text-indigo-400" id="stat-total">50</span></span>
+                    <span class="text-slate-600">|</span>
+                    <span class="text-slate-400"><span data-i18n="bookmarked-q">Bookmarked</span>: <span class="text-amber-400" id="stat-bookmarked">0</span></span>
+                </div>
+                
+                <button id="lang-toggle" class="flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 active:scale-95 transition px-3 py-2 rounded-xl border border-slate-700 text-sm font-medium">
+                    <i class="fas fa-language text-indigo-400 text-base"></i>
+                    <span id="lang-label">EN</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <section class="lg:col-span-4 space-y-6">
+            <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 shadow-xl">
+                <h3 class="text-sm font-semibold text-slate-400 mb-3 uppercase tracking-wider" data-i18n="search-filter">Search & Filter</h3>
+                <div class="relative mb-4">
+                    <i class="fas fa-search absolute left-4 top-3.5 text-slate-500"></i>
+                    <input type="text" id="search-input" placeholder="ค้นหาคำถาม, คีย์เวิร์ด..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-11 pr-4 py-3 text-sm focus:outline-none focus:border-indigo-500 transition placeholder:text-slate-600 text-slate-100">
+                </div>
+                
+                <div class="grid grid-cols-2 gap-2">
+                    <button id="filter-all" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs py-2.5 px-3 rounded-xl transition flex items-center justify-center space-x-2">
+                        <i class="fas fa-list"></i>
+                        <span data-i18n="btn-all">All Questions</span>
+                    </button>
+                    <button id="filter-saved" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-xs py-2.5 px-3 rounded-xl transition flex items-center justify-center space-x-2 border border-slate-700">
+                        <i class="fas fa-star text-amber-400"></i>
+                        <span data-i18n="btn-saved">Saved Only</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 shadow-xl">
+                <h3 class="text-sm font-semibold text-slate-400 mb-3 uppercase tracking-wider" data-i18n="categories">Competency Focus</h3>
+                <div class="space-y-2" id="category-list">
+                    </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-indigo-950/40 via-slate-900 to-slate-900 rounded-2xl p-5 border border-indigo-900/30 shadow-xl">
+                <div class="flex items-center space-x-2 mb-3">
+                    <i class="fas fa-chess-knight text-indigo-400"></i>
+                    <h3 class="text-sm font-semibold text-white uppercase tracking-wider" data-i18n="framework-checker">MEDDIC Deal Qualifier</h3>
+                </div>
+                <p class="text-xs text-slate-400 mb-4" data-i18n="framework-desc">ตรวจสอบคุณภาพ Pipeline ในดีลระดับ Enterprise เพื่อป้องกันข้อผิดพลาดเชิงลึก</p>
+                <div class="space-y-2 text-xs" id="framework-checklist">
+                    </div>
+            </div>
+        </section>
+
+        <section class="lg:col-span-8 flex flex-col space-y-4">
+            
+            <div class="bg-gradient-to-r from-indigo-900 via-indigo-950 to-slate-900 rounded-2xl p-6 border border-indigo-500/20 relative overflow-hidden group shadow-2xl">
+                <div class="absolute -right-10 -bottom-10 opacity-10 group-hover:scale-110 transition duration-500">
+                    <i class="fas fa-rocket text-9xl text-white"></i>
+                </div>
+                <span class="bg-indigo-500 text-white text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 rounded-full shadow-md shadow-indigo-500/30" data-i18n="strategic-badge">Exclusive Material</span>
+                <h2 class="text-xl font-bold text-white mt-3 mb-2" data-i18n="action-title">The "30-60-90 Day" Strategy Roadmap</h2>
+                <p class="text-slate-300 text-sm max-w-xl leading-relaxed mb-4" data-i18n="action-desc">แผนปฏิบัติการขยายกลยุทธ์ทีมขายเพื่อเอาชนะใจบอร์ดบริหารในรอบการสัมภาษณ์งานระดับผู้นำ</p>
+                <button onclick="toggleActionPlanModal()" class="bg-white hover:bg-slate-100 active:scale-95 text-slate-950 font-bold text-xs py-2.5 px-4 rounded-xl transition inline-flex items-center space-x-2 shadow-lg shadow-white/10">
+                    <i class="fas fa-eye"></i>
+                    <span data-i18n="btn-view-plan">View Full Playbook</span>
+                </button>
+            </div>
+
+            <div class="flex items-center justify-between px-2 pt-2">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+                    <h2 id="current-view-title" class="text-sm font-bold text-slate-400 uppercase tracking-widest">All Competencies</h2>
+                </div>
+                <span id="result-count" class="text-xs text-slate-500 font-medium">Showing 50 items</span>
+            </div>
+
+            <div id="questions-container" class="space-y-4 flex-grow">
+                </div>
+
+            <div id="empty-state" class="hidden flex-col items-center justify-center text-center py-20 bg-slate-900/50 rounded-2xl border border-slate-800 border-dashed p-8">
+                <div class="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center text-slate-600 mb-4">
+                    <i class="fas fa-folder-open text-2xl"></i>
+                </div>
+                <h4 class="text-slate-300 font-bold text-base mb-1" data-i18n="empty-title">ไม่พบข้อมูลดีลหรือข้อสอบที่ค้นหา</h4>
+                <p class="text-slate-500 text-xs max-w-sm" data-i18n="empty-desc">ลองเปลี่ยนคำค้นหา หรือเลือกหมวดหมู่อื่นเพื่อกรองรายการคำถามสัมภาษณ์ใหม่อีกครั้ง</p>
+            </div>
+
+        </section>
+    </main>
+
+    <div id="action-plan-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-lg flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all duration-300" id="modal-content">
+            <div class="p-6 border-b border-slate-800 flex items-center justify-between bg-slate-950/50">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-600/20 text-indigo-400 flex items-center justify-center">
+                        <i class="fas fa-map-signs"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white" data-i18n="modal-header">The 30-60-90 Day Executive Roadmap</h3>
+                        <p class="text-xs text-slate-400" data-i18n="modal-sub">Strategic Action Plan for Newly Appointed Sales Director</p>
+                    </div>
+                </div>
+                <button onclick="toggleActionPlanModal()" class="text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 w-8 h-8 rounded-lg transition flex items-center justify-center">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 overflow-y-auto space-y-8 text-sm leading-relaxed text-slate-300">
+                
+                <div class="bg-gradient-to-r from-amber-500/10 to-transparent border-l-2 border-amber-500 p-4 rounded-r-xl">
+                    <h5 class="text-amber-400 font-bold text-xs uppercase tracking-wider mb-1"><i class="fas fa-lightbulb mr-1.5"></i>Executive Interview Pro-Tip</h5>
+                    <p class="text-xs text-slate-400" data-i18n="tip-content">ในการตอบสัมภาษณ์ระดับผู้นำ อย่าอธิบายแค่ทักษะส่วนตัว แต่จงนำเสนอระบบการจัดการที่สามารถทำซ้ำและขยายขีดความสามารถได้ (Repeatable & Scalable Sales Engine) เสมอ</p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="border border-slate-800 bg-slate-950/40 rounded-xl p-5">
+                        <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-2">
+                            <span class="text-indigo-400 font-bold text-sm tracking-wider uppercase"><i class="fas fa-search-dollar mr-2"></i>Days 1 - 30: Listen & Audit</span>
+                            <span class="text-[10px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded font-mono uppercase">Phase 1</span>
+                        </div>
+                        <ul class="list-disc list-inside space-y-2 text-xs text-slate-400">
+                            <li><strong class="text-slate-200" data-i18n="p1-1">1-on-1 Interviews:</strong> สัมภาษณ์เชิงลึกกับสมาชิกทีมขายรายบุคคลเพื่อค้นหาอุปสรรคในการปิดดีล</li>
+                            <li><strong class="text-slate-200" data-i18n="p1-2">Pipeline Deep-Audit:</strong> ตรวจสอบท่อบริหารยอดขายทั้งหมดแยกตามเกณฑ์ความแม่นยำ ล้างข้อมูลดีลขยะออก</li>
+                            <li><strong class="text-slate-200" data-i18n="p1-3">Cross-Functional Alignment:</strong> สถาปนาระเบียบตกลงความเข้าใจร่วมกับทีมการตลาด ผลิตภัณฑ์ และฝ่ายกฎหมาย</li>
+                        </ul>
+                    </div>
+
+                    <div class="border border-slate-800 bg-slate-950/40 rounded-xl p-5">
+                        <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-2">
+                            <span class="text-emerald-400 font-bold text-sm tracking-wider uppercase"><i class="fas fa-sliders-h mr-2"></i>Days 31 - 60: Optimize & Align</span>
+                            <span class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded font-mono uppercase">Phase 2</span>
+                        </div>
+                        <ul class="list-disc list-inside space-y-2 text-xs text-slate-400">
+                            <li><strong class="text-slate-200" data-i18n="p2-1">Sales Playbook Refresh:</strong> จัดทำกรอบเจรจาต่อรองมาตรฐานเพื่อลดระยะเวลาอนุมัติและคุม Gross Margin</li>
+                            <li><strong class="text-slate-200" data-i18n="p2-2">CRM Optimization:</strong> ปรับปรุงระบบข้อมูลและบังคับใช้นโยบายสติ๊กเกอร์สิทธิ์ข้อมูลแบบเคร่งครัด</li>
+                            <li><strong class="text-slate-200" data-i18n="p2-3">Drive Quick Wins:</strong> นำทีมเร่งเจาะกลุ่มตลาดปิดดีลขนาดกลางแบบเร่งรัดเพื่อดึงกระแสเงินสดและสร้างขวัญกำลังใจ</li>
+                        </ul>
+                    </div>
+
+                    <div class="border border-slate-800 bg-slate-950/40 rounded-xl p-5">
+                        <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-2">
+                            <span class="text-violet-400 font-bold text-sm tracking-wider uppercase"><i class="fas fa-chart-line mr-2"></i>Days 61 - 90: Scale & Accelerate</span>
+                            <span class="text-[10px] bg-violet-500/10 text-violet-400 px-2 py-0.5 rounded font-mono uppercase">Phase 3</span>
+                        </div>
+                        <ul class="list-disc list-inside space-y-2 text-xs text-slate-400">
+                            <li><strong class="text-slate-200" data-i18n="p3-1">Performance Management:</strong> เริ่มระบบสติ๊กเกอร์ประเมินผล PIP กับพนักงานกลุ่มที่ไม่พยายามปรับตัวตามเป้า</li>
+                            <li><strong class="text-slate-200" data-i18n="p3-2">Strategic Expansion:</strong> เริ่มเดินแผนเจาะตลาดภูมิภาคใหม่ด้วยพอร์ตฟอลิโอและพาร์ทเนอร์ท้องถิ่น</li>
+                            <li><strong class="text-slate-200" data-i18n="p3-3">Account Expansion Rule:</strong> มอบหมายงานให้ Customer Success รุกคืบขยายขนาดสัญญาของฐานลูกค้าปัจจุบัน</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="p-4 border-t border-slate-800 bg-slate-950/50 flex justify-end">
+                <button onclick="toggleActionPlanModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs py-2 px-4 rounded-xl transition" data-i18n="btn-close-modal">
+                    Acknowledge & Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t border-slate-900 bg-slate-950 py-4 text-center text-xs text-slate-600 font-medium">
+        Powered by IBIGKUNG | 2026
+    </footer>
+
+    <script>
+        // --- 50 Hardcore Questions Dataset ---
+        const questionsData = [
+            // Category 1: Strategy & Market Execution
+            { id: 1, catId: 1, thTitle: "กลยุทธ์การปรับเปลี่ยนฐานลูกค้าเดิมแบบ On-Premise ไปเป็น SaaS 100% ใน 2 ปี ไม่ให้เสีย Revenue Baseline?", enTitle: "How to migrate On-Premise users to 100% SaaS within 2 years without bleeding baseline revenue?", thAns: "เสนอแผน Hybrid Approach ให้ลูกค้าทดลองใช้ฟีเจอร์ Cloud ควบคู่ On-Premise ในเฟสแรก ใช้กลยุทธ์ Value-Based Incentives และประกาศล่วงหน้าพร้อมจัดทีมคุมเรื่อง Change Management", enAns: "Implement a hybrid phase offering dual-utility benefits. Leverage Value-Based incentives for early transition while scheduling systematic EOL notices combined with dedicated Account Management." },
+            { id: 2, catId: 1, thTitle: "รักษา Gross Margin ของบริษัทไว้ที่ 40%+ ในสภาวะสงครามราคาได้อย่างไร?", enTitle: "How to sustain a 40%+ Gross Margin during aggressive industry price wars?", thAns: "ย้ายสนามแข่งจากราคาไปสู้ที่การคำนวณมูลค่า ROI คลุมความคุ้มค่า มุ่งทำ Solution Bundling พ่วงบริการเกรด Premium และเน้นลูกค้าระดับ Enterprise", enAns: "Shift from commodity features to explicit ROI quantification. Pivot to bundled comprehensive solutions and target high-reliability enterprise segments." },
+            { id: 3, catId: 1, thTitle: "บุกเบิกตลาดใหม่ใน SEA ที่ไม่มีชื่อเสียงเลย ควรเลือกใช้ Direct Sales หรือ Partner Ecosystem?", enTitle: "Entering a new SEA region with zero brand awareness: Direct Sales or Partner Ecosystem?", thAns: "ใช้โมเดลผสมผสาน เริ่มด้วย Partner ท้องถิ่นเพื่อสร้างความเร็วในการเจาะตลาดช่วง 3-6 เดือนแรก จากนั้นใช้ Direct Sales คุมลูกค้าองค์กรขนาดใหญ่ภายหลังเพื่อรักษาอัตรากำไร", enAns: "Execute a hybrid sequence: Partner networks first for regional distribution speed, followed by internal Direct Sales squads to manage high-yield strategic key accounts." },
+            { id: 4, catId: 1, thTitle: "เมื่อพบว่ายอดขาย 70% พึ่งพาแค่ Top 3 Accounts จะกระจายความเสี่ยงอย่างไร?", enTitle: "70% of revenue relies on just 3 accounts. How do you mitigate this concentration risk?", thAns: "ใช้แผนกลยุทธ์ Land and Expand ผูกมัดความสัมพันธ์กับลูกค้าเดิม พร้อมทำกระบวนการ ICP Cloning ดึงฐานกลุ่มอุตสาหกรรมประเภทเดียวกันเข้าพอร์ตเพิ่มเพื่อลดความเสี่ยงเหลือต่ำกว่า 40%", enAns: "Deepen expansion in current accounts via land-and-expand rules while replicating ICP profiles onto new industries to scale total share under 40." },
+            { id: 5, catId: 1, thTitle: "หลักการตัดสินใจเลือกยกเลิกผลิตภัณฑ์ที่ขายดีแต่กำไรต่ำเพื่อไปโฟกัสผลิตภัณฑ์กำไรสูง?", enTitle: "How do you decide when to phase out high-volume, low-margin products for high-margin alternatives?", thAns: "ใช้ BCG Matrix และคำนวณค่าเสียโอกาสเสนอต่อบอร์ด ปรับเปลี่ยนแผน Commission ให้แรงจูงใจเซลส์ฝั่งสินค้ากำไรสูงมากกว่าเดิม 2-3 เท่าเพื่อบังคับทิศทางทีม", enAns: "Utilize the BCG Matrix for opportunity cost proof. Reposition the sales incentive framework heavily weighting toward high-margin lines to redirect focus." },
+            { id: 6, catId: 1, thTitle: "กรณี GDP ติดลบ 2% ติดกันสองไตรมาส จะปรับเป้าการขายและทิศทางของทีมอย่างไร?", enTitle: "GDP shrinks 2% consecutive quarters. How do you adapt forecasts and target quotas?", thAns: "โยกกำลังไปเน้นการทำ Cross-sell/Retention จากฐานลูกค้าเก่าซึ่งใช้ต้นทุนต่ำกว่า คุมตัวชี้วัดอิงส่วนแบ่งตลาดแทนการมองแค่ตัวเลขยอดขายดิบ", enAns: "Transition priorities from high-CAC new logos to account extension and customer retention. Benchmark quotas against overall relative market shares." },
+            { id: 7, catId: 1, thTitle: "นำ Data Analytics / Intent Data มาแก้ไขท่อจัดจำหน่ายที่ไร้ประสิทธิภาพอย่างไร?", enTitle: "How do you leverage intent data analytics to clean an inefficient sales pipeline?", thAns: "ผสาน AI ตรวจพฤติกรรมลูกค้า ทำระบบ Lead Scoring คัดเลือกเฉพาะกลุ่มดีลที่มีโอกาสชนะ (Win Probability) เกิน 60% เพื่อย่นระยะเวลาปิดดีล", enAns: "Integrated predictive scoring APIs into the CRM architecture. Focus core resources specifically onto targets demonstrating >60% Win Probability criteria." },
+            { id: 8, catId: 1, thTitle: "การตั้งราคาแบบใดระหว่าง Value-based และ Competitor-based ที่เหมาะกับผลิตภัณฑ์นวัตกรรม?", enTitle: "Value-based vs Competitor-based Pricing: Which fits a breakthrough innovative software?", thAns: "ใช้ Value-based Pricing เท่านั้น โดยคำนวณและแสดงงบจำลองเปรียบเทียบ TCO และผลกำไรสุทธิที่ระบบใหม่จะช่วยสร้างให้ลูกค้าประจักษ์แจ่มแจ้ง", enAns: "Deploy Value-based pricing strictly. Validate implementation through rigorous Total Cost of Ownership (TCO) and clear business return financial models." },
+            { id: 9, catId: 1, thTitle: "คู่แข่งรายใหญ่ควบรวมกิจการจนมีขนาดและงบทุนเหนือกว่าเราเท่าตัว จะรับมืออย่างไร?", enTitle: "A major competitor merges and doubles their capacity. How do you defend your core base?", thAns: "ชูความรวดเร็วคล่องตัว เข้าทำสัญญาผูกพันสัญญาระยะยาวพ่วงบริการปรับแต่งระบบเฉพาะตัว (Customization) ที่โครงสร้างบริษัทยักษ์ใหญ่เทอะทะทำได้ช้า", enAns: "Capitalize on specialized operational agility. Secure key accounts using long-term agreements paired with hyper-personalized support frameworks." },
+            { id: 10, catId: 1, thTitle: "เกณฑ์ประเมินในการขยายทีมขายระหว่างการจ้างพนักงานภายใน (In-house) หรือพึ่งพา Agency?", enTitle: "What criteria determines choosing In-house sales scaling over hiring an outsourced agency?", thAns: "ดีลใหญ่องค์กรและวิสัยทัศน์ความสัมพันธ์หลักต้องรักษาไว้ในบ้าน (In-house) ส่วนกระบวนการล่า Lead ชั้นต้นหรือการโทรติดต่อสุ่มเบอร์ สามารถเอาต์ซอร์ซได้", enAns: "Retain high-tier complex enterprise relationship tasks in-house. Outsource early top-of-funnel prospecting or cold outreach tasks to agencies." },
+
+            // Category 2: Team Leadership
+            { id: 11, catId: 2, thTitle: "จัดการกับพนักงานระดับ Top Performer ที่ทำยอดขายเด่นแต่มีพฤทีพรรมเป็นพิษ (Toxic) อย่างไร?", enTitle: "How to handle a toxic top performer who brings 30% revenue but breaks team culture?", thAns: "ใช้หลัก No Toxic Superstars คุยเดี่ยวตั้งเกณฑ์ประเมินพฤติกรรมร่วมกับยอดขาย หากไม่ปรับตัวจำเป็นต้องโยกย้ายถ่ายโอนพอร์ตแล้วปล่อยตัวไป", enAns: "Enforce strict cultural baselines. Mandate a behavior modification plan alongside revenue metrics; exit them if alignment fails to protect group morale." },
+            { id: 12, catId: 2, thTitle: "วางกลยุทธ์เปลี่ยนวัฒนธรรมทีมขายเฉื่อยชาสไตล์ราชการให้แอคทีฟภายใน 90 วัน?", enTitle: "How to transform a complacent bureaucratic sales culture into a high-performance unit in 90 days?", thAns: "30 วันแรกออดิตและหาด่าน Quick Win, 60 วันถัดมาเปลี่ยนโครงสร้างค่าคอมมิชชันแบบไม่จำกัดเพดานเพดาน และ 90 วันสุดท้ายใช้มาตรการเด็ดขาดกับกลุ่มไม่ปรับตัว", enAns: "Month 1: Audit and isolate quick wins. Month 2: Uncap incentive commission structures to drive hunger. Month 3: Execute strict performance improvement plans." },
+            { id: 13, catId: 2, thTitle: "งบประมาณถูกตัดแต่บอร์ดสั่งเพิ่มเป้ายอดขายขึ้น 20% จะสร้างแรงจูงใจพนักงานอย่างไรโดยไม่ใช้เงิน?", enTitle: "Budget is frozen but targets increase by 20%. How do you motivate the team non-monetarily?", thAns: "เน้นการมอบอำนาจบริหารจัดการ ลดขั้นตอนงานเอกสารซ้ำซ้อนเพื่อให้ทีมมีเวลาออกไปขายงานง่ายขึ้น และจัดกิจกรรมแข่งขันพร้อมให้สิทธิ์วันหยุดพิเศษ", enAns: "Maximize workplace autonomy. Strip away administrative overhead to maximize actual selling time, using recognition and extra time-off perks." },
+            { id: 14, catId: 2, thTitle: "กระบวนการออกแบบ Compensation Plan เพื่อความลงตัวระหว่างกำไรองค์กรกับความสุขของเซลส์?", enTitle: "How to structure a sales compensation architecture balanced between company profit and rep satisfaction?", thAns: "คำนวณคอมมิชชันอิงจากสัดส่วน Gross Profit/Margin แทนยอดขายรวม เพื่อสกัดการลดราคาอย่างไร้เหตุผล พร้อมมีตัวคูณโบนัสเร่งความเร็วเมื่อทะลุเป้า", enAns: "Tie variable compensation directly to Gross Margin metrics rather than top-line revenue, integrating accelerated payouts beyond 100% quota." },
+            { id: 15, catId: 2, thTitle: "เข้ารับตำแหน่งแทนผู้จัดการคนเก่าที่โดนไล่ออกฉุกเฉิน ทีมงานกำลังเสียขวัญและต่อต้านคุณ?", enTitle: "Taking over a team whose previous leader was fired, leaving them defensive. What is your plan?", thAns: "นัดคุยแบบ 1-on-1 เพื่อเน้นรับฟังปัญหาเก่า เร่งแก้ไขปัญหาที่ค้างคาให้ด่วน 1-2 ข้อเพื่อแสดงสัจจะและความเป็นผู้เกื้อหนุนทีมทำงาน", enAns: "Initiate individual listening sessions. Identify and resolve immediate procedural bottlenecks within week 1 to establish executive enablement authority." },
+            { id: 16, catId: 2, thTitle: "วางระบบ Succession Planning อย่างไรไม่ให้ระบบชะงักงันเวลาพนักงานคนสำคัญลาออก?", enTitle: "How to execute an effective succession planning protocol for your sales managers?", thAns: "ประเมินพนักงานด้วยเครื่องมือ 9-Box Grid เพื่อคัดเลือกกลุ่ม High Potential จากนั้นจัดโปรแกรมประกบเรียนรู้งานบริหารล่วงหน้า 6-12 เดือน", enAns: "Deploy the 9-Box grid evaluation methodology. Identify high-potential staff and introduce them into leadership shadowing protocols 6-12 months early." },
+            { id: 17, catId: 2, thTitle: "ทีม Sales Engineer คัดแย้งกับทีมปิดดีลบัญชีหลัก โยนความผิดกันเมื่อชวดดีล แก้ไขอย่างไร?", enTitle: "Sales Engineers and AEs are blaming each other for losses. How do you resolve this?", thAns: "ผูกเกณฑ์ชี้วัด KPI สิ้นสุดร่วมกันที่อัตราการปิดดีลและระดับคะแนนความพึงพอใจของลูกค้า พร้อมเซ็ตบทบาทความรับผิดชอบในเลเยอร์การทำงานให้ชัด", enAns: "Instill shared compensation variables calculated on successful deal deliveries, establishing clear predefined technical/commercial ownership boundaries." },
+            { id: 18, catId: 2, thTitle: "เกณฑ์แยกระหว่างเซลส์ที่ผลงานตกเพราะปัญหาทักษะ (ต้องโค้ชชิ่ง) หรือเพราะหมดไฟ (ต้องพิจารณาออก)?", enTitle: "How do you distinguish between a skill issue requiring coaching and an attitude issue requiring PIP?", thAns: "ตรวจสอบข้อมูล Leading Indicators หากยอดขายตกแต่ความพยายามเข้าหาลูกค้า (Activity) ยังสูงแสดงว่าขาดทักษะ แต่หากสถิติการทำงานหายห่วงแสดงว่าทัศนคติมีปัญหา", enAns: "Isolate leading indicators like activity output. High activity with declining sales means skill gap; stagnant core pipeline activity signifies disengagement." },
+            { id: 19, catId: 2, thTitle: "วิธีรักษาอัตราพนักงานขายกลุ่มสมาชิกระดับสิบเปอร์เซ็นต์บนสุด (Top 10%) ไม่ให้ลาออกย้ายค่าย?", enTitle: "What is your continuous strategy to reduce turnover among the Top 10% elite sales talent?", thAns: "การันตีตำแหน่งแผนการเติบโตที่ชัดเจน มอบสิทธิ์การดูแลพอร์ตลูกค้าระดับโลก และพิจารณาให้โบนัสรักษาสภาพการทำงานระยะยาว (Retention Bonus)", enAns: "Design transparent enterprise career tracks. Offer executive visibility and construct customized long-term performance retention bonuses." },
+            { id: 20, catId: 2, thTitle: "การวัดผลงานของทีมขายในช่วงทำระบบสลับการทำงานที่บ้าน (Hybrid Work) ใช้ตัวชี้วัดใด?", enTitle: "Which efficiency metrics do you deploy to monitor remote/hybrid sales teams?", thAns: "มองที่ผลผลิตและความเร็วท่อขาย (Pipeline Velocity) เช่น ปริมาณ Qualified Pipeline เกิดใหม่ อัตราการเคลื่อนไหวของสถานะดีลแทนการตรวจจับเวลา", enAns: "Focus heavily on pipeline generation and pipeline velocity analytics over basic surveillance metrics, tracking clear outcome parameters." },
+
+            // Category 3: Financial Acumen
+            { id: 21, catId: 3, thTitle: "การคาดการณ์ยอดขายจากทีม (Bottom-Up) ต่ำกว่าเป้าของคณะกรรมการ (Top-Down) 30% จะแก้อย่างไร?", enTitle: "Bottom-Up forecast is 30% short of board Top-Down expectations. How do you close the gap?", thAns: "ทำการตรวจสอบสถานะท่อขายอย่างละเอียดรายดีล หากไม่ไหวจริงๆ ต้องนำตัวเลขวิเคราะห์ไปแจกแจงบอร์ดเพื่อขอปรับเป้าหรือเพิ่มงบส่งเสริมการตลาด", enAns: "Run an extensive pipeline forensic audit. Use hard conversions to present real data gaps to the board to align expectations or claim marketing budget increments." },
+            { id: 22, catId: 3, thTitle: "ลูกค้าขอส่วนลด 20% วันสุดท้ายของไตรมาสเพื่อปิดยอดให้เข้าเป้าบอร์ดพอดี แต่หลุด Margin ขั้นต่ำ จะอนุมัติไหม?", enTitle: "A client asks for 20% discount on quarter-end. It hits your total target but breaks margin rules. Do you approve?", thAns: "ปฏิเสธการลดราคาโดยตรง แต่ยื่นข้อเสนอขอปรับปรุงข้อตกลง เช่น การขยายเป็นสัญญาระยะยาวขมาณปี หรือตัดขอบเขตฟีเจอร์บางส่วนออกแทนเพื่อคุมค่าตัวเลข", enAns: "Decline straightforward discounts. Negotiate multi-year extensions or scale down implementation scopes to protect core financial margins." },
+            { id: 23, catId: 3, thTitle: "อธิบายสูตร Pipeline Velocity และจุดที่คุณเลือกปรับปรุงเพื่อดันยอดเพิ่ม 2 เท่า?", enTitle: "Detail your Pipeline Velocity formula and where you would intervene to double its output?", thAns: "ความเร็วเกิดจาก (จำนวนดีล x ขนาดดีล x อัตราการชนะ) หารด้วยคาบเวลาขาย วิธีเพิ่มผลลัพธ์ที่ดีที่สุดคือการคัดกรองเคสต้นทางเพื่อลดระยะเวลาปิดดีลให้กระชับ", enAns: "Velocity equals (Deals * Size * Win Rate) / Cycle Length. Intervene at the qualification layer to sharply reduce cycle length and increase hit rates." },
+            { id: 24, catId: 3, thTitle: "จัดการดีลค้างเติ่งในระบบนานผิดปกติ (Zombie Pipelines) อย่างไรไม่ให้ตัวเลขคาดการณ์บิดเบือน?", enTitle: "How do you identify and eliminate stagnant 'Zombie Deals' from skewing your forecast models?", thAns: "ตั้งกฎล้างอัตโนมัติหากไม่มีบันทึกกิจกรรมใหม่เกิน 45 วัน ให้ดีดออกไปอยู่สถานะคอยฟูมฟัก (Nurturing) ทันทีเพื่อไม่ให้นำมาคิดคำนวณปะปน", enAns: "Enforce automated CRM rules that clear out profiles with no activity over 45 days, re-routing them to long-term lead nurturing pipelines." },
+            { id: 25, catId: 3, thTitle: "ต้นทุนจัดหาลูกค้า (CAC) พุ่งขึ้น 35% แต่คุณค่าตลอดอายุการใช้งาน (LTV) เท่าเดิม จะแก้ไขสมดุลอย่างไร?", enTitle: "CAC spikes 35% while LTV stalls. How do you realign the corporate LTV:CAC health ratio?", thAns: "เพิ่มสัดส่วนงานทีมดูแลลูกค้าเดิม (Customer Success) เพื่อรุกยอดขายพ่วงและขยายสัญญา ซึ่งใช้ทุนถูกกว่าการออกไปหาลูกค้าใหม่หลายเท่าตัว", enAns: "Reallocate headcount allocations to Customer Success. Double down on high-margin expansion sales to lower customer acquisition dependency." },
+            { id: 26, catId: 3, thTitle: "แดชบอร์ดที่คุณเลือกดูเป็นประจำทุกเช้ามีระบบตัวเลข 5 Metrics สำคัญอะไรบ้าง?", enTitle: "What are the 5 critical daily metrics tracked on your executive sales dashboard?", thAns: "1. Pipeline Weighted Value 2. Pipeline Velocity 3. Win/Loss Ratio 4. อัตราการบรรลุเป้าหมายเฉลี่ยรายบุคคล 5. Net Retention Rate (NRR)", enAns: "1. Pipeline Weighted Value 2. Pipeline Velocity 3. Win/Loss Ratio 4. Rep Quota Attainment percentage 5. Net Retention Rate (NRR)." },
+            { id: 27, catId: 3, thTitle: "ให้เลือกระหว่างดีลขนาดใหญ่ยักษ์ปิดปีละ 1 เคส กับดีลขนาดกลางปิดทุก 3 เดือน 10 เคส เลือกแบบไหน?", enTitle: "1 massive whale deal taking 12 months vs 10 mid-market velocity deals closing in 3 months?", thAns: "เน้นสัดส่วนดีลขนาดกลาง (80%) เพื่อความปลอดภัยและเสถียรภาพกระแสเงินสดหมุนเวียนในบริษัท ส่วนดีลใหญ่จัดเป็นเป้าหมายรองเสริมทัพ", enAns: "Prioritize mid-market deals for baseline cash flow predictability. Treat the single enterprise whale as non-guaranteed upside pipeline." },
+            { id: 28, catId: 3, thTitle: "เทคนิคตรวจสอบพฤติกรรมกักตุนดีล (Sandbagging) ของพนักงานขายเพื่อเอาไปใช้ในไตรมาสถัดไป?", enTitle: "How do you detect and counter sales reps sandbagging deals for the next cycle?", thAns: "ไล่เช็กประวัติความถี่กิจกรรมใน CRM ย้อนหลัง หากสถานะดีลกระโดดข้ามขั้นเร็วผิดปกติ ให้ใช้มาตรการกระตุ้นโบนัสปิดดีลก่อนกำหนดเป็นตัวแก้นิสัย", enAns: "Perform audit logs cross-checking activity progression history. Implement early-closing incentive triggers to unlock hidden pipeline items." },
+            { id: 29, catId: 3, thTitle: "กรณีเกิดปัญหาหนี้สูญ (Bad Debt) จากดีลที่เซลส์ปิดงานไปเรียบันร้อยแล้ว ทีมของคุณต้องรับผิดชอบอย่างไร?", enTitle: "A closed deal results in bad debt. What is your team’s accountability and clawback policy?", thAns: "ใช้ระบบดึงเงินค่าคอมมิชชันคืน (Clawback) จนกว่าจะมีการติดตามเก็บเงินกลับคืนมาได้ เพื่อตอกย้ำวินัยว่าการขายจะจบจริงเมื่อเงินเข้าบัญชีเรียบร้อย", enAns: "Enforce strict commission clawbacks. Commissions are withheld or returned until unpaid accounts receivable are settled transparently." },
+            { id: 30, catId: 3, thTitle: "นำทฤษฎีระยะเวลาคืนทุน (CAC Payback Period) มาใช้กำหนดสัญญาลูกค้าอย่างไร?", enTitle: "How do you map the CAC Payback Period metric directly into contract negotiation mandates?", thAns: "กำหนดข้อตกลงระยะเวลาขั้นต่ำในตัวสัญญาให้คลุมรอบคืนทุนของต้นทุนจัดหาลูกค้า เช่น สัญญาขั้นต่ำห้ามต่ำกว่า 12 เดือน หากการคืนทุนอยู่ที่ 8 เดือน", enAns: "Enforce a mandatory minimum lock-in contract duration policy that outlasts the calculated average baseline months-to-recover CAC." },
+
+            // Category 4: Enterprise Selling
+            { id: 31, catId: 4, thTitle: "ดีล 100 ล้านบาทมีผู้เกี่ยวข้อง 5 ฝ่าย (CEO, CFO, CTO, จัดซื้อ, ผู้ใช้) มีวิธีการคุยแยกแต่ละฝ่ายอย่างไร?", enTitle: "A 100M deal involves 5 distinct stakeholders. Detail your multithreaded influence map.", thAns: "ใช้แผนงาน Multithreading: CEO คุยเรื่องภาพลักษณ์ธุรกิจ, CFO คุยเรื่อง ROI/TCO, CTO คุยเรื่องโครงสร้างความปลอดภัย, จัดซื้อคุยเรื่องกรอบชำระเงิน และผู้ใช้คุยเรื่องความสะดวก", enAns: "Deploy multithreading: Align with CEO on strategy, CFO on capital efficiency, CTO on system engineering, Procurement on legal compliance, and End-users on utility." },
+            { id: 32, catId: 4, thTitle: "ตัวแปรหลักช่วยเชียร์ผลิตภัณฑ์เราฝั่งลูกค้า (Internal Champion) ลาออกกะทันหัน จะกู้ดีลอย่างไร?", enTitle: "Your core internal champion resigns mid-deal. What is your recovery protocol?", thAns: "เข้าพบผู้รับช่วงต่อทันที นำหลักฐานผลวิเคราะห์ ROI ที่เคยคุยค้างไว้มาชี้แจงให้เห็นว่าโปรเจกต์นี้จะส่งเสริมและช่วยดัน KPI ของตัวคนใหม่ได้อย่างไร", enAns: "Engage the successor immediately. Present documented validation proofs made with the prior contact, re-framing the output to directly match the new leader’s KPIs." },
+            { id: 33, catId: 4, thTitle: "ยกตัวอย่างเทคนิคเจรจาต่อรองเมื่อดีลระดับใหญ่กำลังจะหลุดไปหาคู่แข่งที่เสนอราคาต่ำกว่า?", enTitle: "A massive contract is leaning toward a cheaper competitor. What negotiation lever do you pull?", thAns: "เน้นขุดหาข้อกังวลที่ซ่อนอยู่ (Unspoken Need) เช่น การประกันความปลอดภัยในการย้ายระบบ เสนอตัวส่งทีมงานไปฝังตัวดูแลช่วงแรกฟรีเพื่อทลายจุดเสี่ยง", enAns: "Isolate unspoken operational worries like migration stability risk. Mitigate this by bundling transition risk guarantees to out-value cheaper bids." },
+            { id: 34, catId: 4, thTitle: "ฝ่ายจัดซื้อยื่นคำขาดให้ลดราคาเพิ่ม 15% ไม่งั้นจะเลือกคู่แข่งรายสำรอง จะโต้ตอบอย่างไร?", enTitle: "Procurement demands an immediate 15% price cut or threat to walk. What is your move?", thAns: "ใช้แนวทางยืนยันมูลค่า แนะนำว่าราคาเราคุ้มครองความเสถียรภาพของระบบ หากระบบล่มจะพังทลายเสียหายมากกว่าเงิน 15% ที่ประหยัดได้ หรือหากยอมลดต้องขอลดขอบเขตฟีเจอร์ลง", enAns: "Counter with calculated cost-of-downtime statistics. Hold positions based on reliability output, or scale back features to match budget caps." },
+            { id: 35, catId: 4, thTitle: "การวางแผนเดินบัญชีลูกค้ารายใหญ่ (Account Planning) เพื่อให้มั่นใจว่าจะทำยอดอัปเซลส์ได้ต่อเนื่องทุกปี?", enTitle: "How do you design strategic account plans to guarantee incremental upsell revenue every year?", thAns: "ทำแผนงานแผนธุรกิจร่วมกัน (Joint Business Plan) ร่วมกับลูกค้า ศึกษาเป้าหมาย 3 ปีของเขา แล้วจัดสรร Roadmap ผลิตภัณฑ์เราเข้าไปตอบโจทย์ล่วงหน้า", enAns: "Establish a Joint Business Plan (JBP). Map our feature innovation pipeline directly onto the customer's multi-year enterprise expansion vision." },
+            { id: 36, catId: 4, thTitle: "ลูกค้ารายใหญ่สั่งเพิ่มเงื่อนไขปรับแก้ระบบเองตามใจชอบ แต่ทีมพัฒนาเทคนิคแจ้งว่าทำไม่ได้?", enTitle: "An enterprise client demands custom modifications that your product engineering team rejects. Conflict resolution?", thAns: "จัดประชุมร่วมกัน 3 ฝ่ายเพื่อหาทางออกเลือกสายทดแทน (Alternative Solution) ที่ตอบโจทย์แผนธุรกิจลูกค้าได้เหมือนกันโดยไม่ทำลายระบบแกนหลัก", enAns: "Facilitate a tripartite consulting workshop to isolate an alternative solution that hits their commercial goal without breaking product architecture." },
+            { id: 37, catId: 4, thTitle: "ระเบียบการคัดกรองดีลแบบ MEDDIC ช่วยประหยัดทรัพยากรการขายของทีมงานได้อย่างไร?", enTitle: "How does implementing the MEDDIC qualifying framework optimize direct sales resources?", thAns: "ช่วยประเมินรูรั่วของดีลอย่างเป็นระบบ ทำให้รู้สถานะผู้ควบคุมเงิน (Economic Buyer) หรือคนเชียร์จริง (Champion) หากไม่มีข้อมูลจะได้ไม่ฝืนสู้", enAns: "Systematically highlights information gaps regarding the true economic buyer or champion, preventing wastage on un-winnable prospects." },
+            { id: 38, catId: 4, thTitle: "ลูกค้าองค์กรเงียบหายไปเฉยๆ (Ghosting) หลังจากส่งใบเสนอราคา มีมาตรการติดตามงานอย่างไร?", enTitle: "An enterprise prospect ghosts you post-proposal. How do you follow up without sounding desperate?", thAns: "หยุดส่งเมลตามทวงยอดขายแบบเดิมๆ เปลี่ยนเป็นส่งบทวิเคราะห์อุตสาหกรรมชิ้นใหม่ หรือการเชิญร่วมงานสัมมนาปิดลับเพื่อกระตุ้นการตอบรับกลับคืนมา", enAns: "Cease generic 'checking-in' templates. Deliver contextual industry value insights or offer premium VIP breakout session invitations to prompt interest." },
+            { id: 39, catId: 4, thTitle: "เกิดข้อขัดแย้งพนักงานขายสองคนแย่งลูกค้าพอร์ตเดียวกันเนื่องจากระเบียบแดนไม่ชัดเจน จัดการอย่างไร?", enTitle: "Two enterprise reps are fighting over an account due to territory overlapping. Verdict?", thAns: "ตัดสินตามกฎบันทึกเวลาเข้าระบบ CRM (Rules of Engagement) ใครล็อกและมีความเคลื่อนไหวจริงก่อนได้สิทธิ์ หากยังก้ำกึ่งให้ใช้วิธีแบ่งเค้กค่าคอมมิชชันร่วมกัน", enAns: "Enforce strict Rules of Engagement tracking timestamped CRM entry velocity. If ambiguity remains, issue a split-commission compromise." },
+            { id: 40, catId: 4, thTitle: "วิธีเจาะเข้าพบผู้มีอำนาจตัดสินใจสูงสุดเซ็นใบเช็ค (Economic Buyer) ที่เข้าถึงยากที่สุด?", enTitle: "What is your tactical approach to breaking through to an inaccessible Economic Buyer?", thAns: "ใช้กลยุทธ์เชื่อมสัมพันธ์ระดับผู้บริหาร (Executive Alignment) ให้ผู้นำฝั่งเราช่วยนัดหมายผ่านกลุ่มสมาคมเครือข่าย หรือทำเนื้อหาระดับสูงเข้าล่อ", enAns: "Utilize executive peer-to-peer alignment. Engage via director-level routing networks or curate targeted thought-leadership research briefings." },
+
+            // Category 5: Cross-functional Collaboration
+            { id: 41, catId: 5, thTitle: "ทีมมาร์เก็ตติ้งส่ง Lead ขยะมาให้ตามเป้าแต่เซลส์ขายไม่ได้ จะเชื่อมรอยต่อจุดนี้อย่างไร?", enTitle: "Marketing hits lead targets but Sales claims they are all junk. How do you bridge the alignment gap?", thAns: "เซ็ตข้อตกลงระดับบริการ (SLA) กำหนดนิยามพฤติกรรม Qualified Lead (MQL) ใหม่ร่วมกัน และบังคับเซลส์กรอกข้อมูลส่งกลับเวลาไม่เอาดีลเพื่อปรับปรุงระบบ", enAns: "Establish a collaborative cross-department SLA. Refine validation definitions of MQL inputs and enforce structural CRM feedback rejection logs." },
+            { id: 42, catId: 5, thTitle: "ทำงานร่วมกับทีมดูแลลูกค้า (Customer Success) อย่างไรเพื่อรักษาตัวเลข NRR ให้เกิน 110%?", enTitle: "How do you integrate with Customer Success to maintain a Net Retention Rate (NRR) above 110%?", thAns: "สร้างระบบส่งต่องาน (Handover Process) ทันทีหลังปิดดีล ถ่ายโอนความเข้าใจของลูกค้า และร่วมตั้งเป้ารายได้การขยายสัญญาร่วมกันระหว่างทีมขายกับทีม CS", enAns: "Build a seamless operational handover protocol instantly post-sale, aligning joint KPIs over account health status and expansion triggers." },
+            { id: 43, catId: 5, thTitle: "ฝ่ายกฎหมายบริษัทใช้เวลาตรวจแก้สัญญาลูกค้านานเกินไปจนดีลเสี่ยงจะหลุด แก้ไขเชิงโครงสร้างอย่างไร?", enTitle: "The legal department takes 3-4 weeks to clear contracts, risking deals. Resolution?", thAns: "ทำงานร่วมกับนิติกรสร้างคู่มือเจรจาต่อรองสำเร็จรูป (Fallback Clauses Playbook) ให้เซลส์มีขอบเขตยอมข้อตกลงบางเรื่องได้เองโดยไม่ต้องส่งตรวจใหม่ทั้งหมด", enAns: "Collaborate with corporate counsels to produce a standardized Fallback Clauses Playbook, enabling reps to approve verified risk variations on site." },
+            { id: 44, catId: 5, thTitle: "วิสัยทัศน์ในการนำเอาระบบปัญญาประดิษฐ์ (Generative AI) มาปฏิบัติเพิ่มยอดผลิตให้ทีมขาย?", enTitle: "How do you orchestrate Generative AI applications to amplify overall sales productivity?", thAns: "ใช้ AI เขียนอีเมลเฉพาะตัวบุคคลล่าลูกค้าองค์กร, บันทึกสรุปประเด็นพิจารณาถอดเทปลง CRM อัตโนมัติ และทำเป็นโปรแกรมจำลองบอร์ดนัดซ้อมขาย", enAns: "Deploy AI for hyper-personalized outbound targeting, automate voice-to-text CRM summary updates, and run real-time adaptive negotiation simulation bots." },
+            { id: 45, catId: 5, thTitle: "ฐานข้อมูลในระบบ CRM มีข้อมูลสกปรกมาก พนักงานไม่ยอมอัปเดตแก้อย่างไรให้สำเร็จ?", enTitle: "Your CRM database is riddled with corrupted, outdated entry fields. How do you fix it?", thAns: "ประกาศเกณฑ์เด็ดขาด 'ถ้าไม่บันทึกในระบบ CRM ถือว่าไม่มีดีลนั้นเกิดขึ้นและไม่คิดเงินคอมมิชชัน' ควบคู่กับการลดความซับซ้อนของฟอร์มกรอกข้อมูล", enAns: "Institute a hard data operational culture: 'If it's not in the CRM, it does not exist.' Combine this policy with minimized field entry forms." },
+            { id: 46, catId: 5, thTitle: "หลักการจัดสรรงบประมาณส่งเสริมการขาย (Sales Enablement) ให้เกิดความคุ้มค่า ROI สูงสุด?", enTitle: "How do you evaluate and deploy Sales Enablement budgets to guarantee maximized per-capita ROI?", thAns: "วิเคราะห์จุดอ่อนขีดความสามารถของคนในทีมก่อน เลือกลงทุนในเครื่องมือที่ลดงานธุรการแอดมิน เพื่อเพิ่มชั่วโมงได้นั่งต่อสายคุยกับลูกค้าจริงให้มากที่สุด", enAns: "Perform data gap assessments on team performance. Direct software tooling investments toward eliminating repetitive tasks to lengthen direct customer interaction windows." },
+            { id: 47, catId: 5, thTitle: "ทักษะที่สำคัญที่สุดสำหรับ Sales Director ในอนาคตที่ระบบอัตโนมัติไม่สามารถแทนที่ได้คืออะไร?", enTitle: "What future-proof core soft skill will remain completely irreplaceable by automation?", thAns: "ความเข้าอกเข้าใจและวิเคราะห์แผนธุรกิจเชิงลึกร่วมกับมนุษย์ (Strategic Empathy) รวมถึงการถักทอผลประโยชน์สายสัมพันธ์ที่ซับซ้อนในองค์กรใหญ่", enAns: "Strategic empathy combined with high-stake relationship synthesis. Managing inter-corporate human dependencies and consensus alignment." },
+            { id: 48, catId: 5, thTitle: "หากระบบหลังบ้านเกิดปัญหาล่ม (System Outage) ระหว่างรักษาสัญญาลูกค้ารายใหญ่ นำทีมรับหน้าอย่างไร?", enTitle: "A severe system outage affects major accounts mid-contract. What is your leadership playbook?", thAns: "ใช้ความโปร่งใสขั้นสุด (Radical Transparency) เข้าพบพร้อมแผนและเวลาแก้ไขปัญหาที่ชัดเจน พ่วงแพ็กเกจเยียวยาเพื่อซื้อความมั่นใจระยะยาว", enAns: "Deploy radical transparency protocols. Present instant executive recovery update plans alongside structural compensation measures to build loyalty." },
+            { id: 49, catId: 5, thTitle: "สร้างสมดุลระหว่างการคุมเข้ม (Micro-management) กับการให้อิสระ (Macro-management) อย่างไร?", enTitle: "How do you balance strict micro-management against broad macro-management frameworks?", thAns: "ให้อิสระผันแปรตรงตามผลงาน (Performance-based Autonomy) คนที่ทำยอดทะลุและวินัยดีจะปล่อยคุมห่างๆ ส่วนคนยอดตกจะดึงเข้าประกบโค้ชชิ่งใกล้ชิด", enAns: "Establish performance-based autonomy scales. Grant highly independent tracks to reps exceeding targets, while tightening cadence support cycles for lagging staff." },
+            { id: 50, catId: 5, thTitle: "ทำไมบริษัทต้องเลือกจ้างคุณในตำแหน่งนี้แทนที่จะเป็นคนอื่นที่มีประวัติคล้ายๆ กัน?", enTitle: "Why should this corporation select you over alternate candidates with comparable experience?", thAns: "เพราะผมไม่ได้มาพร้อมแค่ทักษะการขาย แต่ผมนำเอา 'ระบบกลไกการผลิตยอดขายที่เสถียรและวัดผลได้จริง' พร้อมปรับทิศทางตามยุทธศาสตร์บริษัทอย่างไร้ความเสี่ยง", enAns: "Because I offer a highly repeatable, data-driven revenue generation framework. I turn executive strategy blueprints into systematic, predictable revenue graphs." }
+        ];
+
+        const categories = [
+            { id: 1, th: "1. ยุทธศาสตร์และการเจาะตลาด", en: "1. Strategy & Market Execution", icon: "fa-chess" },
+            { id: 2, th: "2. การบริหารทีมและคน", en: "2. Team Leadership & Talent", icon: "fa-users" },
+            { id: 3, th: "3. การเงินและท่อบริหารยอดขาย", en: "3. Financial & Pipeline", icon: "fa-chart-pie" },
+            { id: 4, th: "4. การขายดีลใหญ่และการต่อรอง", en: "4. Enterprise Selling & Deals", icon: "fa-handshake" },
+            { id: 5, th: "5. การทำงานร่วมกันและเทคโนโลยี", en: "5. Cross-functional & Tech", icon: "fa-laptop-code" }
+        ];
+
+        const meddicChecklist = [
+            { key: "m", th: "M - Metrics (วัดผลความคุ้มค่าชัดเจน)", en: "M - Metrics (Quantifiable ROI proven)" },
+            { key: "e", th: "E - Economic Buyer (เจอผู้กุมเงินตัวจริง)", en: "E - Economic Buyer (Identified & accessed)" },
+            { key: "dc", th: "DC - Decision Criteria (รู้เกณฑ์คัดเลือกคู่แข่ง)", en: "DC - Decision Criteria (Technical & financial specs known)" },
+            { key: "dp", th: "DP - Decision Process (เข้าใจขั้นตอนอนุมัติสัญญา)", en: "DP - Decision Process (Timeline and legal steps mapped)" },
+            { key: "ip", th: "IP - Identify Pain (พบจุดเจ็บปวดธุรกิจลูกค้า)", en: "IP - Identify Pain (Core financial/operational pain validated)" },
+            { key: "c", th: "C - Champion (มีคนภายในคอยเชียร์สินค้าเรา)", en: "C - Champion (Internal power sponsor validated)" }
+        ];
+
+        // --- Translation Dictionaries ---
+        const i18n = {
+            th: {
+                "app-title": "คลังข้อสอบเตรียมตัว Sales Director",
+                "app-subtitle": "ประเมินสมรรถนะแกนหลักระดับบริหาร",
+                "total-q": "จำนวนข้อสอบทั้งหมด",
+                "bookmarked-q": "บันทึกไว้",
+                "search-filter": "ค้นหาและคัดกรองข้อมูล",
+                "categories": "หมวดหมู่สมรรถนะหลัก",
+                "framework-checker": "MEDDIC คัดกรองดีลระดับองค์กร",
+                "framework-desc": "ตรวจสอบความพร้อมของท่อขายเพื่อป้องกันความผิดพลาดของเซลส์เชิงลึก",
+                "strategic-badge": "เนื้อหาเอกสิทธิ์เฉพาะระดับผู้นำ",
+                "action-title": "แผนยุทธศาสตร์ 30-60-90 วัน สำหรับกุมบังเหียนทีมขาย",
+                "action-desc": "พิมพ์พิมพ์เขียวแนวทางการจัดแจงโครงสร้างทีมงานขายและการสร้างระบบเพื่อนำไปเสนอบอร์ดบริหารในการสัมภาษณ์งาน",
+                "btn-view-plan": "เปิดดูแผน Playbook ฉบับเต็ม",
+                "btn-all": "ข้อสอบทั้งหมด",
+                "btn-saved": "เฉพาะที่บันทึกไว้",
+                "empty-title": "ไม่พบข้อมูลข้อสอบหรือดีลขาย",
+                "empty-desc": "ลองเปลี่ยนคำค้นหา หรือเลือกหมวดหมู่อื่นเพื่อกรองรายการคำถามใหม่อีกครั้งครับ",
+                "modal-header": "แผนพิมพ์เขียวผู้นำบริหารงานขาย 30-60-90 วัน",
+                "modal-sub": "แผนกลยุทธ์ปฏิบัติงานจริงสำหรับผู้อำนวยการฝ่ายขายคนใหม่",
+                "tip-content": "ในการตอบสัมภาษณ์ระดับบริหาร อย่าอธิบายแค่ทักษะขายส่วนตัว แต่จงนำเสนอระบบการจัดการที่ทำซ้ำได้ (Repeatable & Scalable Sales Engine) เสมอครับ",
+                "btn-close-modal": "เข้าใจและปิดหน้าต่าง",
+                "ans-toggle-show": "ดูแนวทางคำตอบที่ดี",
+                "ans-toggle-hide": "ซ่อนแนวทางคำตอบ",
+                "all-cats": "ทุกสมรรถนะแกนหลัก",
+                "showing": "กำลังแสดงข้อมูล"
+            },
+            en: {
+                "app-title": "Sales Director Interview Prep Suite",
+                "app-subtitle": "Executive Level Core Competency Assessment",
+                "total-q": "Total Questions",
+                "bookmarked-q": "Bookmarked",
+                "search-filter": "Search & Filter Engine",
+                "categories": "Competency Focus Areas",
+                "framework-checker": "MEDDIC Deal Qualifier Tool",
+                "framework-desc": "Audit pipeline items dynamically to stop deal slips and forecast discrepancies.",
+                "strategic-badge": "Exclusive Material",
+                "action-title": "The '30-60-90 Day' Strategy Roadmap Blueprint",
+                "action-desc": "Actionable strategic playbook configured to win over board members during executive evaluation stages.",
+                "btn-view-plan": "View Full Strategic Playbook",
+                "btn-all": "All Questions",
+                "btn-saved": "Saved Benchmarks",
+                "empty-title": "No Matching Questions Found",
+                "empty-desc": "Try resetting your search parameter, clearing inputs, or pivoting categories.",
+                "modal-header": "The 30-60-90 Day Executive Roadmap",
+                "modal-sub": "Strategic Action Plan for Newly Appointed Sales Director",
+                "tip-content": "Never structure answers around personal sales ability. Position yourself as an architect of a repeatable, scalable revenue machine.",
+                "btn-close-modal": "Acknowledge & Close Suite",
+                "ans-toggle-show": "Reveal Executive Answer Approach",
+                "ans-toggle-hide": "Hide Strategic Answer View",
+                "all-cats": "All Competencies Focused",
+                "showing": "Displaying"
+            }
+        };
+
+        // --- Application State Management ---
+        let state = {
+            lang: 'th',
+            selectedCategory: null,
+            searchQuery: '',
+            savedOnly: false,
+            bookmarks: [],
+            frameworkChecks: { m: false, e: false, dc: false, dp: false, ip: false, c: false }
+        };
+
+        // Initialize App State from LocalStorage
+        function initStorage() {
+            const savedLang = localStorage.getItem('sd_lang');
+            if (savedLang) state.lang = savedLang;
+            
+            const savedBookmarks = localStorage.getItem('sd_bookmarks');
+            if (savedBookmarks) state.bookmarks = JSON.parse(savedBookmarks);
+
+            const savedChecks = localStorage.getItem('sd_framework');
+            if (savedChecks) state.frameworkChecks = JSON.parse(savedChecks);
+        }
+
+        function saveToStorage() {
+            localStorage.setItem('sd_lang', state.lang);
+            localStorage.setItem('sd_bookmarks', JSON.stringify(state.bookmarks));
+            localStorage.setItem('sd_framework', JSON.stringify(state.frameworkChecks));
+        }
+
+        // --- Internationalization Translation Engine ---
+        function applyTranslations() {
+            const dictionary = i18n[state.lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dictionary[key]) el.textContent = dictionary[key];
+            });
+            document.getElementById('lang-label').textContent = state.lang === 'th' ? 'EN' : 'TH';
+            document.getElementById('search-input').placeholder = state.lang === 'th' ? 'ค้นหาคำถาม, คีย์เวิร์ดบทวิเคราะห์...' : 'Search critical questions, framework keys...';
+        }
+
+        // --- UI Rendering Engines ---
+        function renderCategorySelectionList() {
+            const container = document.getElementById('category-list');
+            container.innerHTML = '';
+            
+            categories.forEach(cat => {
+                const isSelected = state.selectedCategory === cat.id;
+                const name = state.lang === 'th' ? cat.th : cat.en;
+                
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left text-xs font-semibold p-3 rounded-xl border transition flex items-center justify-between group ${
+                    isSelected 
+                    ? 'bg-indigo-600/20 text-indigo-400 border-indigo-500/50 shadow-md shadow-indigo-500/5' 
+                    : 'bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-slate-200'
+                }`;
+                btn.onclick = () => selectCategory(cat.id);
+                btn.innerHTML = `
+                    <div class="flex items-center space-x-2.5 overflow-hidden text-ellipsis whitespace-nowrap">
+                        <i class="fas ${cat.icon} text-sm ${isSelected ? 'text-indigo-400' : 'text-slate-500 group-hover:text-slate-400'}"></i>
+                        <span class="truncate">${name}</span>
+                    </div>
+                    <i class="fas fa-chevron-right text-[10px] opacity-50"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function renderFrameworkChecklist() {
+            const container = document.getElementById('framework-checklist');
+            container.innerHTML = '';
+            
+            meddicChecklist.forEach(item => {
+                const isChecked = state.frameworkChecks[item.key];
+                const text = state.lang === 'th' ? item.th : item.en;
+                
+                const label = document.createElement('label');
+                label.className = `flex items-start space-x-3 p-2 rounded-lg cursor-pointer transition select-none ${
+                    isChecked ? 'bg-indigo-950/20 text-slate-200' : 'hover:bg-slate-950 text-slate-500'
+                }`;
+                
+                label.innerHTML = `
+                    <input type="checkbox" ${isChecked ? 'checked' : ''} class="mt-0.5 rounded border-slate-800 bg-slate-950 text-indigo-600 focus:ring-0 focus:ring-offset-0" onchange="toggleFrameworkCheck('${item.key}')">
+                    <span class="font-medium tracking-tight">${text}</span>
+                `;
+                container.appendChild(label);
+            });
+        }
+
+        function renderQuestionsStream() {
+            const container = document.getElementById('questions-container');
+            const emptyState = document.getElementById('empty-state');
+            container.innerHTML = '';
+
+            // Apply Filters sequentially
+            let filtered = questionsData.filter(q => {
+                // Category filter
+                if (state.selectedCategory && q.catId !== state.selectedCategory) return false;
+                // Saved only filter
+                if (state.savedOnly && !state.bookmarks.includes(q.id)) return false;
+                // Query search filter
+                if (state.searchQuery) {
+                    const normalizedQuery = state.searchQuery.toLowerCase();
+                    const titleText = (state.lang === 'th' ? q.thTitle : q.enTitle).toLowerCase();
+                    const answerText = (state.lang === 'th' ? q.thAns : q.enAns).toLowerCase();
+                    if (!titleText.includes(normalizedQuery) && !answerText.includes(normalizedQuery)) return false;
+                }
+                return true;
+            });
+
+            // Handle Empty States
+            if (filtered.length === 0) {
+                container.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                document.getElementById('result-count').textContent = `${state.lang === 'th' ? 'พบ 0 รายการ' : '0 items found'}`;
+                return;
+            }
+
+            container.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            // Update Stream Info Indicators
+            const catObj = categories.find(c => c.id === state.selectedCategory);
+            const viewTitle = catObj ? (state.lang === 'th' ? catObj.th : catObj.en) : (state.lang === 'th' ? i18n.th["all-cats"] : i18n.en["all-cats"]);
+            document.getElementById('current-view-title').textContent = viewTitle;
+            document.getElementById('result-count').textContent = `${state.lang === 'th' ? i18n.th.showing : i18n.en.showing} ${filtered.length} / 50`;
+
+            // Render matching item array nodes
+            filtered.forEach((q, index) => {
+                const isBookmarked = state.bookmarks.includes(q.id);
+                const title = state.lang === 'th' ? q.thTitle : q.enTitle;
+                const answer = state.lang === 'th' ? q.thAns : q.enAns;
+                
+                const card = document.createElement('div');
+                card.className = "bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-slate-700 transition shadow-xl space-y-4";
+                card.id = `q-card-${q.id}`;
+                
+                card.innerHTML = `
+                    <div class="flex items-start justify-between space-x-4">
+                        <div class="flex items-start space-x-3.5">
+                            <span class="w-7 h-7 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-center font-mono text-xs text-indigo-400 font-bold shrink-0 mt-0.5">
+                                ${q.id}
+                            </span>
+                            <h4 class="text-base font-bold text-white leading-snug tracking-tight">
+                                ${title}
+                            </h4>
+                        </div>
+                        <button onclick="toggleBookmark(${q.id})" class="text-sm p-1.5 rounded-lg transition hover:bg-slate-800 shrink-0">
+                            <i class="${isBookmarked ? 'fas fa-star text-amber-400' : 'far fa-star text-slate-600 hover:text-slate-400'}"></i>
+                        </button>
+                    </div>
+
+                    <div class="pt-2">
+                        <button onclick="toggleAnswerVisibility(${q.id})" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition flex items-center space-x-2 focus:outline-none">
+                            <i class="fas fa-comment-alt text-[11px]" id="ans-icon-${q.id}"></i>
+                            <span id="ans-btn-text-${q.id}">${i18n[state.lang]["ans-toggle-show"]}</span>
+                        </button>
+                        
+                        <div id="ans-panel-${q.id}" class="hidden mt-3 bg-slate-950/60 rounded-xl p-4 border border-slate-850 text-slate-300 text-xs sm:text-sm leading-relaxed border-l-2 border-l-indigo-500">
+                            <p>${answer}</p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function updateGlobalStatistics() {
+            document.getElementById('stat-bookmarked').textContent = state.bookmarks.length;
+            document.getElementById('stat-total').textContent = questionsData.length;
+        }
+
+        // --- Action Handlers & Operations Logic ---
+        function selectCategory(id) {
+            state.selectedCategory = state.selectedCategory === id ? null : id;
+            renderCategorySelectionList();
+            renderQuestionsStream();
+        }
+
+        function toggleBookmark(id) {
+            if (state.bookmarks.includes(id)) {
+                state.bookmarks = state.bookmarks.filter(b => b !== id);
+            } else {
+                state.bookmarks.push(id);
+            }
+            saveToStorage();
+            updateGlobalStatistics();
+            renderQuestionsStream();
+        }
+
+        function toggleFrameworkCheck(key) {
+            state.frameworkChecks[key] = !state.frameworkChecks[key];
+            saveToStorage();
+            renderFrameworkChecklist();
+        }
+
+        function toggleAnswerVisibility(id) {
+            const panel = document.getElementById(`ans-panel-${id}`);
+            const textEl = document.getElementById(`ans-btn-text-${id}`);
+            const isHidden = panel.classList.contains('hidden');
+            
+            if (isHidden) {
+                panel.classList.remove('hidden');
+                textEl.textContent = i18n[state.lang]["ans-toggle-hide"];
+            } else {
+                panel.classList.add('hidden');
+                textEl.textContent = i18n[state.lang]["ans-toggle-show"];
+            }
+        }
+
+        function toggleActionPlanModal() {
+            const modal = document.getElementById('action-plan-modal');
+            const content = document.getElementById('modal-content');
+            
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    content.classList.remove('scale-95', 'opacity-0');
+                    content.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            } else {
+                content.classList.remove('scale-100', 'opacity-100');
+                content.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // --- Global Events Core Listeners ---
+        document.getElementById('lang-toggle').addEventListener('click', () => {
+            state.lang = state.lang === 'th' ? 'en' : 'th';
+            saveToStorage();
+            applyTranslations();
+            renderCategorySelectionList();
+            renderFrameworkChecklist();
+            renderQuestionsStream();
+        });
+
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            state.searchQuery = e.target.value;
+            renderQuestionsStream();
+        });
+
+        document.getElementById('filter-all').addEventListener('click', () => {
+            state.savedOnly = false;
+            document.getElementById('filter-all').className = "bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs py-2.5 px-3 rounded-xl transition flex items-center justify-center space-x-2";
+            document.getElementById('filter-saved').className = "bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-xs py-2.5 px-3 rounded-xl transition flex items-center justify-center space-x-2 border border-slate-700";
+            renderQuestionsStream();
+        });
+
+        document.getElementById('filter-saved').addEventListener('click', () => {
+            state.savedOnly = true;
+            document.getElementById('filter-all').className = "bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-xs py-2.5 px-3 rounded-xl transition flex items-center justify-center space-x-2 border border-slate-700";
+            document.getElementById('filter-saved').className = "bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs py-2.5 px-3 rounded-xl transition flex items-center justify-center space-x-2";
+            renderQuestionsStream();
+        });
+
+        // App Initial Launch Sequence execution
+        window.addEventListener('DOMContentLoaded', () => {
+            initStorage();
+            applyTranslations();
+            renderCategorySelectionList();
+            renderFrameworkChecklist();
+            renderQuestionsStream();
+            updateGlobalStatistics();
+        });
+    </script>
+</body>
+</html>
